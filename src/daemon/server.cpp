@@ -88,6 +88,7 @@ void server::start()
         if (!connection.is_valid())
             continue;
 
+        BOOST_LOG_TRIVIAL(info) << "Client connected";
         auto result = _request_callback(connection);
         BOOST_LOG_TRIVIAL(info) << "Client disconnected";
 

@@ -109,7 +109,6 @@ struct Cmd_Set_Printer_Parameters : public Cmd_Parameters
 
 struct Cmd_Slice_Parameters : public Cmd_Parameters
 {
-    std::string modelPath;  // from where the model was loaded (cache key)
     std::string outputPath; // where to store the g-code
 
     void parse(const json& parameters) override;

@@ -56,6 +56,7 @@ router::router(orca_session& orca_session)
     m_commands.emplace("get_state", [s = &orca_session](const json& p) { return s->cmd_get_preset_info(p); });
     m_commands.emplace("remove_model", [s = &orca_session](const json& p) { return s->cmd_remove_model(p); });
     m_commands.emplace("remove_instance", [s = &orca_session](const json& p) { return s->cmd_remove_instance(p); });
+    m_commands.emplace("clear_plate", [s = &orca_session](const json& p) { return s->cmd_remove_instance(p); });
 
     // server side command for dumping the request cache
     if (flags & daemon_start_flag_bits::allow_request_cache_dump) {

@@ -123,6 +123,13 @@ public:
      */
     orca_response cmd_set_transform(const nlohmann::json& parameters);
 
+    /**
+     * Resets the state of the orca
+     * @param  {nlohmann::json} parameters : parameters
+     * @return {orca_response}             : parameters are going to be empty in this one
+     */
+    orca_response cmd_clear_plate(const nlohmann::json& parameters);
+
     ~orca_session();
 
 private:

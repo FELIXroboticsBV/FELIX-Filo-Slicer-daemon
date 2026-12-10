@@ -20,11 +20,7 @@ void Cmd_Set_Printer_Parameters::parse(const json& parameters)
         throw std::invalid_argument("'nozzle_size' must be greater than 0");
 }
 
-void Cmd_Slice_Parameters::parse(const json& parameters)
-{
-    modelPath  = find_string(parameters, "modelPath");
-    outputPath = find_string(parameters, "outputPath");
-}
+void Cmd_Slice_Parameters::parse(const json& parameters) { outputPath = find_string(parameters, "outputPath"); }
 
 void Cmd_Set_Filament_Parameters::parse(const json& parameters)
 {

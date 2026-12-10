@@ -657,4 +657,17 @@ orca_response orca_session::cmd_remove_instance(const nlohmann::json& parameters
     }
 }
 
+/*******************************************************************************
+Reset orca
+********************************************************************************/
+orca_response orca_session::cmd_clear_plate(const nlohmann::json& parameters)
+{
+    m_models.clear();
+    m_plate.reset();
+    m_plate = std::make_unique<Slic3r::Model>();
+
+    json res_body;
+    return orca_success_response("Successfully reset the orca slicer", res_body);
+}
+
 } // namespace felix_daemon
